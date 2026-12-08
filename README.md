@@ -61,9 +61,9 @@ Downloaded files and generated results live in the Colab runtime. Download any r
 
 ### Prerequisites, runtime, data, and outputs
 
-Wall-clock times use HH:MM:SS and include fresh-kernel startup and execution. Runs used one numerical thread and isolated working directories. Available input files were reused.
+Wall-clock times are in HH:MM:SS and include kernel startup and execution on one numerical thread.
 
-| Notebook | Prerequisites | Full-run time or status | Data and principal output |
+| Notebook | Prerequisites | Full-run time | Data and principal output |
 | --- | --- | --- | --- |
 | 1.1 | No quantum chemistry required; basic Python is helpful but not assumed. | 00:00:19 | Downloads periodic-table data and may query public molecular databases; produces optimized molecules, energy profiles, a fitted vibration, and structure/data files. |
 | 1.2 | Notebook 1.1 or familiarity with Python and ASE `Atoms`. | 00:00:05 | Downloads selected CIF files; produces periodic models and a lattice-parameter comparison. |
@@ -79,8 +79,8 @@ Wall-clock times use HH:MM:SS and include fresh-kernel startup and execution. Ru
 | 3.1 | ASE structures and constraints, MD ensembles, and NumPy. | 00:07:53 | Requires a pretrained SpookyNet model and Pt–OH–H₂O input; produces an NVT trajectory and structural/species diagnostics. |
 | 3.2 | Notebook 3.1 or familiarity with ASE MD and trajectories. | 00:03:12 | Requires a Pt–water structure and MACE model; writes a trajectory, image frames, and an animated GIF. |
 | 4.1 | Adsorption energies, activity descriptors, and regression concepts. | 00:04:29 | Uses TBLite and the shared GFN1 parameter file; produces six structure–property plots for OH adsorption. |
-| 4.2 | ASE slab construction; basic DFT and implicit solvation concepts; GPAW, libxc, and GPAW datasets. | Skipped by request | Uses a Pt(111)–OH–H₂O interface at fixed charge. Reports the potential versus SHE and RHE and visualizes the solvent cavity and jellium. |
-| 4.3 | ASE optimization and NEB concepts; GPAW, libxc, and GPAW datasets. | Skipped by request | Uses a saved NEB trajectory. Shows four rendered images, reports the surface charge and potential for each, and plots the grand-potential barrier. |
+| 4.2 | ASE slab construction; basic DFT and implicit solvation concepts; GPAW, libxc, and GPAW datasets. | − | Uses a Pt(111)–OH–H₂O interface at fixed charge. Reports the potential versus SHE and RHE and visualizes the solvent cavity and jellium. |
+| 4.3 | ASE optimization and NEB concepts; GPAW, libxc, and GPAW datasets. | − | Uses a saved NEB trajectory. Shows four rendered images, reports the surface charge and potential for each, and plots the grand-potential barrier. |
 | 4.4 | ORR free-energy diagrams, elementary rate laws, linear algebra, and electrochemical current conventions. | 00:00:03 | No external data; produces interactive free-energy, coverage, kinetic-current, and RDE-current dashboards. |
 
 ### Troubleshooting
@@ -112,7 +112,7 @@ Wall-clock times use HH:MM:SS and include fresh-kernel startup and execution. Ru
 
 ## Citation
 
-No formal citation metadata is currently included. If these tutorials contribute to a research output, cite this repository together with the primary literature and software references given in the relevant notebook. A publication-specific DOI or citation can be added here when available.
+Cite this repository and the primary literature and software references listed in the relevant notebook.
 
 ## License
 
