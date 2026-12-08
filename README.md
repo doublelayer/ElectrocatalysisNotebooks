@@ -1,12 +1,12 @@
 # Computational Electrocatalysis Tutorials
 
-This repository is a collection of 17 Jupyter notebooks for learning computational electrocatalysis through worked, reproducible examples. The tutorials connect atomistic model construction and scientific visualization with adsorption thermochemistry, the Computational Hydrogen Electrode (CHE), scaling relations, activity volcanoes, machine-learning potentials, interfacial molecular dynamics, constant-potential density functional theory, and microkinetic modeling.
+These 17 Jupyter notebooks teach computational electrocatalysis through worked examples. They cover atomistic model construction, scientific visualization, adsorption thermochemistry, the computational hydrogen electrode (CHE), scaling relations, activity volcanoes, machine-learning potentials, interfacial molecular dynamics, solvated-jellium DFT, and microkinetics.
 
-Oxygen reduction reaction (ORR) catalysis is the main scientific thread. Examples range from Pt surfaces and Pt–Ni alloys to metal–nitrogen–carbon sites and iron phthalocyanine (FePc). The notebooks use tools including the Atomic Simulation Environment (ASE), TBLite, UMA, SpookyNet, MACE, and GPAW/SJM. Each notebook combines background, executable calculations, interpretation prompts, a summary, and references to the relevant software or literature.
+The main example is the oxygen reduction reaction (ORR). The catalyst models include Pt surfaces, Pt–Ni alloys, metal–nitrogen–carbon sites, and iron phthalocyanine (FePc). Each notebook includes background, executable cells, a summary, and references.
 
 ## Tutorials
 
-The numbered notebooks form a recommended learning path, but individual tutorials can also be used independently when their prerequisites are met.
+Follow the numbered sequence for the full course. To use one notebook on its own, check its prerequisites in the table below.
 
 ### 1. Scientific-computing foundations
 
@@ -37,11 +37,11 @@ The numbered notebooks form a recommended learning path, but individual tutorial
 - **4.3** [Estimate a Proton Transfer Barrier with SJM–NEB](4.3_Nudged_elastic_band_simulation.ipynb) — Use four images from an optimized NEB path to estimate the proton-transfer barrier at constant potential.
 - **4.4** [Microkinetic Modeling of ORR on FePc](4.4_Microkinetic_modeling.ipynb) — Steady-state coverages, kinetic current, RDE transport, and interactive sensitivity analysis.
 
-## Set up the notebooks
+## Setup
 
 ### Local Linux or WSL
 
-Open a terminal in this repository. Create the Conda environment once, then launch JupyterLab from the same directory.
+Run these commands from the repository directory.
 
 ```bash
 conda env create -f environment.yml
@@ -59,9 +59,9 @@ Open [Google Colab](https://colab.research.google.com/), choose **File → Open 
 
 Downloaded files and generated results live in the Colab runtime. Download any results you want to keep before the session ends. [Colab FAQ](https://research.google.com/colaboratory/faq.html)
 
-### Prerequisites, runtime, data, and outputs
+## Prerequisites and runtimes
 
-Wall-clock times are in HH:MM:SS and include kernel startup and execution on one numerical thread.
+Wall-clock times are in HH:MM:SS. They include kernel startup and execution on one numerical thread with previously downloaded inputs available. In Colab, package installation adds to the startup time.
 
 | Notebook | Prerequisites | Full-run time | Data and principal output |
 | --- | --- | --- | --- |
@@ -83,36 +83,11 @@ Wall-clock times are in HH:MM:SS and include kernel startup and execution on one
 | 4.3 | ASE optimization and NEB concepts; GPAW, libxc, and GPAW datasets. | − | Uses a saved NEB trajectory. Shows four rendered images, reports the surface charge and potential for each, and plots the grand-potential barrier. |
 | 4.4 | ORR free-energy diagrams, elementary rate laws, linear algebra, and electrochemical current conventions. | 00:00:03 | No external data; produces interactive free-energy, coverage, kinetic-current, and RDE-current dashboards. |
 
-### Troubleshooting
-
-- Rerun prerequisite cells and inspect object types, array shapes, file paths, and the current working directory before changing a calculation.
-- For atomistic models, check cell vectors, periodic boundaries, atom counts, vacuum, constraints, adsorption sites, and representative geometries.
-- For energies and electrochemical diagrams, verify stoichiometry, units, energy zeros, molecular references, potential signs, electron counts, and adsorption-energy conventions.
-- For regression and ensemble results, inspect structures before rejecting outliers; record random seeds, composition, reference slabs, and optimization status.
-- For molecular dynamics, check model/device compatibility, numerical precision, timestep, initial overlaps, temperature history, neighbor cutoffs, and several trajectory frames.
-- For SJM–NEB, verify the GPAW data path, endpoint potentials and forces, image continuity, and the compatibility of any reused electron-count guesses or restart files.
-- For microkinetics, check rate dimensions, current sign, site-balance normalization, non-negative coverages, and exponential overflow.
-
-## Reproducibility notes
-
-- Several notebooks download external structures, databases, or pretrained model checkpoints. Record the source and version of these assets when using results in a publication.
-- Long-running notebooks write trajectories and restartable intermediate files. Preserve these alongside the notebook if an exact calculation needs to be audited or continued.
-- Executed outputs are illustrative. Hardware, dependency, and model-version differences may change timings and numerical details.
-- The notebooks contain references and model-provenance notes specific to each workflow. Cite the original methods, datasets, and software when reusing a calculation.
-
 ## Repository contents
 
-```text
-.
-├── README.md          Project overview and tutorial guide
-├── environment.yml   Reproducible Conda environment
-├── LICENSE           CC0 1.0 Universal dedication
-└── *.ipynb           Seventeen tutorial notebooks
-```
-
-## Citation
-
-Cite this repository and the primary literature and software references listed in the relevant notebook.
+- The numbered `.ipynb` files contain the tutorials.
+- [`environment.yml`](environment.yml) defines the local Conda environment.
+- Notebooks that use files store downloads in `input/` and generated results in `output/`.
 
 ## License
 
@@ -120,4 +95,4 @@ The repository is released under the [CC0 1.0 Universal](LICENSE) public-domain 
 
 ## Feedback and contributions
 
-Corrections and improvements are welcome through the repository's [issue tracker](https://github.com/doublelayer/ElectrocatalysisNotebooks/issues) or as pull requests. When reporting a computational problem, include the notebook name, failing cell, environment details, and the complete error message.
+Use the [GitHub issue tracker](https://github.com/doublelayer/ElectrocatalysisNotebooks/issues) to report a problem. Include the notebook number, cell, runtime environment, and error message. Contributions are welcome through pull requests.
