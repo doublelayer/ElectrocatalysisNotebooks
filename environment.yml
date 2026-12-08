@@ -1,0 +1,42 @@
+name: electrocatalysis-notebooks
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.11
+  - pip
+  - git
+  - wget
+
+  # Jupyter and scientific Python
+  - ipykernel
+  - ipywidgets
+  - jupyterlab
+  - matplotlib-base
+  - numpy
+  - pandas
+  - scipy
+  - seaborn-base
+
+  # Structures, calculators, and molecular dynamics
+  - ase>=3.29
+  - gpaw>=26.11=*nompi*
+  - gpaw-data
+  - pymace
+  - pytorch=2.8=cpu_*
+  - rdkit
+  - tblite-python
+
+  # Rendering and model downloads
+  - gdown
+  - imageio
+  - pillow
+  - povray
+  - py3dmol
+
+  - pip:
+      - apng
+      - distinctipy
+      - rdkit2ase
+      - tol-colors
+      - spookynet @ git+https://github.com/OUnke/SpookyNet.git@d57b1fc02c4f1304a9445b2b9aa55a906818dd1b
