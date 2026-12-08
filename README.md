@@ -1,12 +1,12 @@
 # Computational Electrocatalysis Tutorials
 
-These 17 Jupyter notebooks teach computational electrocatalysis through worked examples. They cover atomistic model construction, scientific visualization, adsorption thermochemistry, the computational hydrogen electrode (CHE), scaling relations, activity volcanoes, machine-learning potentials, interfacial molecular dynamics, solvated-jellium DFT, and microkinetics.
+This repository is a collection of 17 Jupyter notebooks for learning computational electrocatalysis through worked, reproducible examples. The tutorials connect atomistic model construction and scientific visualization with adsorption thermochemistry, the Computational Hydrogen Electrode (CHE), scaling relations, activity volcanoes, machine-learning potentials, interfacial molecular dynamics, constant-potential density functional theory, and microkinetic modeling.
 
-The main example is the oxygen reduction reaction (ORR). The catalyst models include Pt surfaces, Pt–Ni alloys, metal–nitrogen–carbon sites, and iron phthalocyanine (FePc). Each notebook includes background, executable cells, a summary, and references.
+Oxygen reduction reaction (ORR) catalysis is the main scientific thread. Examples range from Pt surfaces and Pt–Ni alloys to metal–nitrogen–carbon sites and iron phthalocyanine (FePc). The notebooks use tools including the Atomic Simulation Environment (ASE), TBLite, UMA, SpookyNet, MACE, and GPAW/SJM. Each notebook combines background, executable calculations, a summary, and references to the relevant software or literature.
 
 ## Tutorials
 
-Follow the numbered sequence for the full course. To use one notebook on its own, check its prerequisites in the table below.
+The numbered notebooks form a recommended learning path. Individual tutorials can also be used independently when their prerequisites are met.
 
 ### 1. Scientific-computing foundations
 
@@ -37,11 +37,11 @@ Follow the numbered sequence for the full course. To use one notebook on its own
 - **4.3** [Estimate a Proton Transfer Barrier with SJM–NEB](4.3_Nudged_elastic_band_simulation.ipynb) — Use four images from an optimized NEB path to estimate the proton-transfer barrier at constant potential.
 - **4.4** [Microkinetic Modeling of ORR on FePc](4.4_Microkinetic_modeling.ipynb) — Steady-state coverages, kinetic current, RDE transport, and interactive sensitivity analysis.
 
-## Setup
+## Set up the notebooks
 
 ### Local Linux or WSL
 
-Run these commands from the repository directory.
+Open a terminal in this repository. Create the Conda environment once, then launch JupyterLab from the same directory.
 
 ```bash
 conda env create -f environment.yml
@@ -51,7 +51,7 @@ jupyter lab
 
 If you already have an environment with that name, update it with `conda env update -n electrocatalysis-notebooks -f environment.yml`. Open a notebook and run its cells from top to bottom. The installation cell automatically skips package installation locally. Notebooks that use files keep downloads in `input/` and generated files in `output/`, relative to the notebook's working directory.
 
-The local environment includes CPU PyTorch, SpookyNet, MACE, TBLite, POV-Ray, and GPAW with the SJM extension and PAW datasets. Use Colab for the UMA notebooks (2.2, 2.4, and 2.6). MACE requires `e3nn=0.4.4`, while FAIR-Chem requires `e3nn>=0.5`. [MACE package](https://anaconda.org/conda-forge/pymace) · [FAIR-Chem package](https://anaconda.org/conda-forge/fairchem-core)
+The local environment includes CPU PyTorch, SpookyNet, MACE, TBLite, POV-Ray, and GPAW with the SJM extension and PAW datasets. Use Colab for the UMA notebooks (2.2, 2.4, and 2.6).
 
 ### Google Colab
 
@@ -61,27 +61,27 @@ Downloaded files and generated results live in the Colab runtime. Download any r
 
 ## Prerequisites and runtimes
 
-Wall-clock times are in HH:MM:SS. They include kernel startup and execution on one numerical thread with previously downloaded inputs available. In Colab, package installation adds to the startup time.
+Local runtimes are rounded up to whole minutes. Colab takes additional time to install the notebook packages.
 
-| Notebook | Prerequisites | Full-run time | Data and principal output |
+| Notebook | Prerequisites | Runtime / min | Data and principal output |
 | --- | --- | --- | --- |
-| 1.1 | No quantum chemistry required; basic Python is helpful but not assumed. | 00:00:19 | Downloads periodic-table data and may query public molecular databases; produces optimized molecules, energy profiles, a fitted vibration, and structure/data files. |
-| 1.2 | Notebook 1.1 or familiarity with Python and ASE `Atoms`. | 00:00:05 | Downloads selected CIF files; produces periodic models and a lattice-parameter comparison. |
-| 1.3 | ASE model construction and optimization from 1.1–1.2. | 00:01:47 | Downloads CIF/XYZ structures and writes rendering files; produces interactive structures, static images, an APNG, and an ORR mechanism render. |
-| 1.4 | Basic NumPy and Matplotlib; Notebook 1.1 is sufficient. | 00:00:03 | No scientific dataset required; produces palette comparisons, color wheels, accessibility simulations, and grayscale checks. |
-| 2.1 | ASE structures, calculators, constraints, and optimization. | 00:02:07 | Writes vibration trajectories and GIFs; produces reference energies, vibrational modes, thermochemical terms, and an adsorption free energy. |
-| 2.2 | Notebook 2.1 or familiarity with adsorption energies and ORR intermediates. | 00:04:56 | Requires a large UMA checkpoint and BEEF-vdW ASE databases; produces ORR free-energy diagrams from two data sources. |
-| 2.3 | CHE concepts from Notebook 2.2. | 00:00:05 | Uses values transcribed from cited literature; produces comparable idealized and literature free-energy diagrams. |
-| 2.4 | Notebooks 2.1–2.3 or equivalent adsorption-free-energy knowledge. | 00:17:21 | Requires the UMA checkpoint and produces adsorption energies and scaling-relation fits. |
-| 2.5 | Scaling relations, limiting potentials, and adsorption-energy corrections. | 00:00:03 | Downloads BEEF-vdW databases; produces a theoretical volcano, a corrected catalyst dataset, and uncertainty-aware points. |
-| 2.6 | Adsorption energies, scaling relations, and activity descriptors. | 00:17:50 | Requires UMA and writes one trajectory per alloy configuration; produces OH binding-energy distributions for three subsurface Pt–Ni compositions. |
-| 2.7 | CHE and adsorption free energies. | 00:00:07 | Produces predominance and coverage diagrams. |
-| 3.1 | ASE structures and constraints, MD ensembles, and NumPy. | 00:07:53 | Requires a pretrained SpookyNet model and Pt–OH–H₂O input; produces an NVT trajectory and structural/species diagnostics. |
-| 3.2 | Notebook 3.1 or familiarity with ASE MD and trajectories. | 00:03:12 | Requires a Pt–water structure and MACE model; writes a trajectory, image frames, and an animated GIF. |
-| 4.1 | Adsorption energies, activity descriptors, and regression concepts. | 00:04:29 | Uses TBLite and the shared GFN1 parameter file; produces six structure–property plots for OH adsorption. |
+| 1.1 | No quantum chemistry required; basic Python is helpful but not assumed. | 1 | Downloads periodic-table data and may query public molecular databases; produces optimized molecules, energy profiles, a fitted vibration, and structure/data files. |
+| 1.2 | Notebook 1.1 or familiarity with Python and ASE `Atoms`. | 1 | Downloads selected CIF files; produces periodic models and a lattice-parameter comparison. |
+| 1.3 | ASE model construction and optimization from 1.1–1.2. | 2 | Downloads CIF/XYZ structures and writes rendering files; produces interactive structures, static images, an APNG, and an ORR mechanism render. |
+| 1.4 | Basic NumPy and Matplotlib; Notebook 1.1 is sufficient. | 1 | No scientific dataset required; produces palette comparisons, color wheels, accessibility simulations, and grayscale checks. |
+| 2.1 | ASE structures, calculators, constraints, and optimization. | 3 | Writes vibration trajectories and GIFs; produces reference energies, vibrational modes, thermochemical terms, and an adsorption free energy. |
+| 2.2 | Notebook 2.1 or familiarity with adsorption energies and ORR intermediates. | 5 | Requires a large UMA checkpoint and BEEF-vdW ASE databases; produces ORR free-energy diagrams from two data sources. |
+| 2.3 | CHE concepts from Notebook 2.2. | 1 | Uses values transcribed from cited literature; produces comparable idealized and literature free-energy diagrams. |
+| 2.4 | Notebooks 2.1–2.3 or equivalent adsorption-free-energy knowledge. | 18 | Requires the UMA checkpoint and produces adsorption energies and scaling-relation fits. |
+| 2.5 | Scaling relations, limiting potentials, and adsorption-energy corrections. | 1 | Downloads BEEF-vdW databases; produces a theoretical volcano, a corrected catalyst dataset, and uncertainty-aware points. |
+| 2.6 | Adsorption energies, scaling relations, and activity descriptors. | 18 | Requires UMA and writes one trajectory per alloy configuration; produces OH binding-energy distributions for three subsurface Pt–Ni compositions. |
+| 2.7 | CHE and adsorption free energies. | 1 | Produces predominance and coverage diagrams. |
+| 3.1 | ASE structures and constraints, MD ensembles, and NumPy. | 8 | Requires a pretrained SpookyNet model and Pt–OH–H₂O input; produces an NVT trajectory and structural/species diagnostics. |
+| 3.2 | Notebook 3.1 or familiarity with ASE MD and trajectories. | 4 | Requires a Pt–water structure and MACE model; writes a trajectory, image frames, and an animated GIF. |
+| 4.1 | Adsorption energies, activity descriptors, and regression concepts. | 5 | Uses TBLite and the shared GFN1 parameter file; produces six structure–property plots for OH adsorption. |
 | 4.2 | ASE slab construction; basic DFT and implicit solvation concepts; GPAW, libxc, and GPAW datasets. | − | Uses a Pt(111)–OH–H₂O interface at fixed charge. Reports the potential versus SHE and RHE and visualizes the solvent cavity and jellium. |
 | 4.3 | ASE optimization and NEB concepts; GPAW, libxc, and GPAW datasets. | − | Uses a saved NEB trajectory. Shows four rendered images, reports the surface charge and potential for each, and plots the grand-potential barrier. |
-| 4.4 | ORR free-energy diagrams, elementary rate laws, linear algebra, and electrochemical current conventions. | 00:00:03 | No external data; produces interactive free-energy, coverage, kinetic-current, and RDE-current dashboards. |
+| 4.4 | ORR free-energy diagrams, elementary rate laws, linear algebra, and electrochemical current conventions. | 1 | No external data; produces interactive free-energy, coverage, kinetic-current, and RDE-current dashboards. |
 
 ## Repository contents
 
@@ -95,4 +95,4 @@ The repository is released under the [CC0 1.0 Universal](LICENSE) public-domain 
 
 ## Feedback and contributions
 
-Use the [GitHub issue tracker](https://github.com/doublelayer/ElectrocatalysisNotebooks/issues) to report a problem. Include the notebook number, cell, runtime environment, and error message. Contributions are welcome through pull requests.
+Share feedback through the [GitHub issue tracker](https://github.com/doublelayer/ElectrocatalysisNotebooks/issues) or contribute through a pull request.
